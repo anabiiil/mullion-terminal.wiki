@@ -1,0 +1,1 @@
+Mullion Terminal · MIT licensed · [Repository](https://github.com/anabiiil/mullion-terminal) · [Releases](https://github.com/anabiiil/mullion-terminal/releases) · [Issues](https://github.com/anabiiil/mullion-terminal/issues)
