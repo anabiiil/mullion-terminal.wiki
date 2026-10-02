@@ -1,5 +1,15 @@
 All notable changes to Mullion Terminal. Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.6 — 2026-10-02
+
+- **Changed:** A command that fails on its own terms the first time it's run (a typo like `git psuh` or `brew upgrde`, exiting non-zero) is no longer learned as a brand-new history entry — only a command that has succeeded at least once can have a later failed run bump its use count. "Command not found" and "not executable" are still never learned, and stopping a long-running command on purpose (`Ctrl+C`) still counts as learned, same as a normal exit. See [Command History](Command-History#whats-remembered).
+- **Fixed:** The exit status a shell reports after each command is now captured by a dedicated hook kept at the very front of zsh's `precmd` chain (and the front of bash's `PROMPT_COMMAND`), so a prompt theme's own hooks can no longer leave Mullion reading the wrong status.
+- **Changed:** A bare `sudo` or `exec` and the `yes` command are now treated as basic/routine, like `true`/`false`, and stay out of the History sidebar and quick-commands bar.
+- **Changed:** The quick-commands bar now shows a small "Most used" label in front of your learned commands, once there are any. See [Command History](Command-History#the-quick-commands-bar).
+
+- **Fixed:** The macOS download no longer opens with "Mullion Terminal is damaged" — the whole app bundle is now properly signed, so macOS shows its usual first-launch prompt instead. See [Installation](Installation).
+- **Fixed:** The History sidebar's command count only counts the commands it lists.
+
 ## 0.1.5 — 2026-10-02
 
 - **Added:** Markdown preview — double-clicking a `.md`, `.markdown` or `.mdx` file in the directory tree shows it rendered over the terminal, with **Edit** (opens `nano`, or the default application on Windows), **Open externally** and Close (`Esc`). Web and `mailto:` links open in your browser or mail app, links to other Markdown files open in the same preview, and embedded scripts and unsafe markup are stripped. See [Directory Tree](Directory-Tree#markdown-preview).

@@ -6,7 +6,7 @@ Download `Mullion-Terminal-<version>-mac-arm64.dmg` (Apple Silicon) from [Releas
 
 The app isn't notarized, so Gatekeeper blocks the first launch. Either:
 
-- Right-click (or Control-click) **Mullion Terminal** in Applications, choose **Open**, and confirm in the dialog, or
+- Open it once; when macOS says it can't verify the app, click **Done**, then go to **System Settings › Privacy & Security** and click **Open Anyway** (on older macOS versions, right-click the app in Applications and choose **Open** instead), or
 - Clear the quarantine flag from a terminal:
   ```bash
   xattr -dr com.apple.quarantine "/Applications/Mullion Terminal.app"
