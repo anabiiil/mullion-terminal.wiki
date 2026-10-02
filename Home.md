@@ -23,7 +23,9 @@ Mullion Terminal runs a real interactive shell — zsh, bash or PowerShell — i
 - [Tabs and Path](Tabs-and-Path) — tabs, the titlebar, the path chip, and opening folders
 - [Suggestions and Auto-complete](Suggestions-and-Auto-complete) — the popup vs. inline-ghost modes
 - [Directory Tree](Directory-Tree) — the Files sidebar and `cd`-free navigation
+- [Open with Mullion Terminal](Open-With) — right-click a file or folder in Finder/Explorer/your file manager
 - [Editors and IDEs](Editors-and-IDEs) — one-click launch for detected code projects
+- [Editing Files](Editing-Files) — mouse support and the Save bar for nano/pico
 - [Command History](Command-History) — the History sidebar, pinning, and the quick-commands bar
 - [Keyboard Shortcuts](Keyboard-Shortcuts) — every shortcut, Mac and Windows/Linux
 - [Settings](Settings) — auto-complete, theme, font size and clearing history

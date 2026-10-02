@@ -2,8 +2,8 @@ The terminal fills the window beneath a compact titlebar. Tabs, the current path
 
 ## Tabs
 
-- The `+` button in the tab bar, or `Cmd/Ctrl+T`, opens a new, independent tab at your home directory.
-- `Cmd/Ctrl+W` closes the active tab.
+- The `+` button in the tab bar, or `Cmd+T` (macOS) / `Ctrl+Shift+T` (Windows/Linux), opens a new, independent tab at your home directory.
+- `Cmd+W` (macOS) / `Ctrl+Shift+W` (Windows/Linux) closes the active tab.
 - Each tab keeps its own shell process, working directory and scrollback; switching tabs doesn't affect the others.
 - A tab's label shows its current folder name (or `~` for home); a dead-session tab is marked and stays until closed.
 

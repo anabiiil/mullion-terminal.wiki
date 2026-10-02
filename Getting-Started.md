@@ -26,17 +26,18 @@ The app opens with one tab already running at your home directory.
 
 ## 3. Open a few tabs
 
-- `Cmd/Ctrl+T` opens a new, independent tab at Home.
+- `Cmd+T` (macOS) / `Ctrl+Shift+T` (Windows/Linux) opens a new, independent tab at Home.
 - The `+` button in the tab bar does the same.
-- `Cmd/Ctrl+W` closes the active tab.
+- `Cmd+W` (macOS) / `Ctrl+Shift+W` (Windows/Linux) closes the active tab.
 
 Each tab keeps its own shell session, working directory and scrollback.
 
 ## 4. Browse and run commands
 
-- `Cmd/Ctrl+B`, or the Files icon in the titlebar, opens the directory sidebar. Clicking a folder changes into it without restarting the shell — see [Directory Tree](Directory-Tree).
+- `Cmd+B` (macOS) / `Ctrl+Shift+B` (Windows/Linux), or the Files icon in the titlebar, opens the directory sidebar. Click a folder to expand it, or double-click to change into it without restarting the shell — see [Directory Tree](Directory-Tree).
 - Start typing a command to see suggestions drawn from your history and the filesystem — see [Suggestions and Auto-complete](Suggestions-and-Auto-complete).
 - Open a coding folder and editor icons appear in the titlebar — see [Editors and IDEs](Editors-and-IDEs).
+- Open a file with `nano` or `pico` and a mouse-aware editing experience appears automatically — see [Editing Files](Editing-Files).
 
 ## Where things live
 

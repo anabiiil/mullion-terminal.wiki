@@ -42,6 +42,19 @@ Check **Suggestions while typing** is on in [Settings](Settings). Suggestions on
 
 zsh or bash on macOS and Linux, and PowerShell 7 (falling back to Windows PowerShell) on Windows. Shell integration — the compact prompt and directory tracking — is loaded through temporary configuration files for each session; Mullion Terminal doesn't modify your shell profiles. Fish and `cmd.exe` aren't supported by the current prompt integration.
 
+## Homebrew, sudo or my PATH behave differently than in my usual terminal
+
+They shouldn't: every tab starts your shell the way the system terminal does, even when the app was opened from Finder or the Dock (which hands apps only a minimal environment).
+
+- **zsh (macOS default)** runs as a login, interactive shell: `/etc/zshenv`, your `.zshenv`, `/etc/zprofile` (where `path_helper` adds `/etc/paths` and `/etc/paths.d`, including Homebrew's entry), your `.zprofile` (e.g. `eval "$(/opt/homebrew/bin/brew shellenv)"`), `.zshrc` and `.zlogin` — the same order as Terminal.app. `ZDOTDIR` is honored.
+- **bash on macOS** reads `/etc/profile` (with `path_helper`) and then the first of `~/.bash_profile`, `~/.bash_login` or `~/.profile`, like `bash -l`. On Linux, bash reads `/etc/bash.bashrc` and `~/.bashrc`, like most Linux terminals.
+- **Locale:** if `LANG`, `LC_ALL` and `LC_CTYPE` are all unset, `LANG` is set to a UTF-8 locale for your macOS region (for example `fr_FR.UTF-8`), falling back to `en_US.UTF-8`, or `C.UTF-8` on Linux. An existing setting is never changed.
+- **Variables:** your session's variables (`HOME`, `USER`, `SHELL`, `TMPDIR`, `SSH_AUTH_SOCK`, …) are passed through. Variables that only describe the app process — `ELECTRON_*`, `XPC_SERVICE_NAME`, `MallocNanoZone`, and a parent terminal's `TERM_PROGRAM_VERSION`, `TERM_SESSION_ID`, `WT_SESSION` or `SHLVL` — are removed. Tabs set `TERM=xterm-256color`, `COLORTERM=truecolor`, `TERM_PROGRAM=Mullion-Terminal` and `TERM_PROGRAM_VERSION` to the app's version.
+- **sudo and passwords:** each tab is a real terminal device (`tty` prints `/dev/ttys…` on macOS), so `sudo`, `ssh` and `gpg` prompt normally. Suggestions are only offered at the shell prompt, so nothing typed at a password prompt is shown, suggested or saved to history.
+- **Windows:** PowerShell loads your profiles (`-NoProfile` is never used) and inherits the PATH and variables the app was started with, so `winget`, `scoop`, `choco` and `git` resolve as in Windows Terminal. If you install something that changes PATH, restart the app so new tabs see it.
+
+To compare with your usual terminal, run `env | sort` in both.
+
 ## A folder change from the sidebar doesn't seem to happen
 
 Folder navigation from the [directory tree](Directory-Tree) waits while a command is running in that tab. Let the command finish (or interrupt it with `Ctrl+C`) and try again.

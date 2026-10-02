@@ -47,4 +47,4 @@ Mullion Terminal scans the current folder, up to two levels deep (skipping folde
 
 ---
 
-← Previous: [Directory Tree](Directory-Tree) · Next: [Command History](Command-History) →
+← Previous: [Directory Tree](Directory-Tree) · Next: [Editing Files](Editing-Files) →
