@@ -14,6 +14,7 @@
 - [Command History](Command-History)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [Settings](Settings)
+- [Appearance](Appearance)
 
 **Reference**
 - [Troubleshooting](Troubleshooting)

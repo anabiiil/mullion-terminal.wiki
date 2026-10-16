@@ -1,6 +1,7 @@
 | Action | macOS | Windows / Linux |
 | --- | --- | --- |
 | New terminal tab | `Cmd+T` | `Ctrl+Shift+T` |
+| New window | `Cmd+N` · `Ctrl+N` (not inside nano/vim/less) | `Ctrl+Shift+N` · `Ctrl+N` (not inside nano/vim/less) |
 | Close active tab | `Cmd+W` | `Ctrl+Shift+W` |
 | Toggle Files sidebar | `Cmd+B` | `Ctrl+Shift+B` |
 | Settings | `Cmd+,` / `Ctrl+,` | `Ctrl+,` |
@@ -15,6 +16,7 @@
 ## Notes
 
 - **Plain `Ctrl+T`, `Ctrl+W` and `Ctrl+B` are left for the shell and full-screen editors** (for example nano's own bindings). On Windows and Linux the app's tab and sidebar shortcuts use `Ctrl+Shift` instead so they don't collide; on macOS, `Cmd` is free for the app and plain `Ctrl` still reaches the shell.
+- **Plain `Ctrl+N` opens a new window** on every platform when the shell prompt (or anything other than a full-screen program) has focus, in addition to `Cmd+N` / `Ctrl+Shift+N`. The shell's own `Ctrl+N` ("next history") is still on `↓`. While a full-screen program such as nano, vim or less owns the terminal, `Ctrl+N` goes to the program (its "next line").
 - **`Ctrl+C` keeps its normal shell meaning** (interrupt the running command) whenever there's no text selected in the terminal — including inside nano or vim. It only copies when you have a selection; `Ctrl+Shift+C` always copies regardless of selection.
 - **`Ctrl+V` pastes at an idle shell prompt**, but a full-screen program like nano or vim receives it unchanged (nano treats it as next-page, vim as visual-block). `Cmd+V` and `Ctrl+Shift+V` always paste, in the shell or inside a full-screen program.
 - **`Cmd+S` / `Ctrl+S` saves the open file** only while nano or pico is the foreground program — see [Editing Files](Editing-Files). `Ctrl+S` keeps its usual meaning (XOFF) the rest of the time.

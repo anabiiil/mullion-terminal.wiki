@@ -28,7 +28,8 @@ Mullion Terminal runs a real interactive shell — zsh, bash or PowerShell — i
 - [Editing Files](Editing-Files) — mouse support and the Save bar for nano/pico
 - [Command History](Command-History) — the History sidebar, pinning, and the quick-commands bar
 - [Keyboard Shortcuts](Keyboard-Shortcuts) — every shortcut, Mac and Windows/Linux
-- [Settings](Settings) — auto-complete, theme, font size and clearing history
+- [Settings](Settings) — auto-complete, theme, opening files and clearing history
+- [Appearance](Appearance) — presets, colors (window, terminal, prompt) and fonts
 
 **Reference**
 - [Troubleshooting](Troubleshooting) — unsigned builds, missing editors, and shell support

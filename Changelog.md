@@ -1,5 +1,27 @@
 All notable changes to Mullion Terminal. Versions follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.1.8 — 2026-10-16
+
+- **Added:** Settings › **Appearance** — presets (Mullion Dark/Light, Dracula, One Dark, Solarized Light), every interface, terminal and prompt color (path, git branch, ahead/behind, `❯`, flag highlight), terminal and interface fonts, size and line height, a live preview, per-section resets and a one-click **Restore default appearance** with Undo. Open shells pick up prompt colors at their next prompt. See [Appearance](Appearance).
+- **Changed:** Settings has **General** and **Appearance** tabs; the terminal font size moved to Appearance (now 10–24px).
+- **Added:** Multiple windows — **New window** in the titlebar, `Cmd+N` (macOS) / `Ctrl+Shift+N` (Windows/Linux), or plain `Ctrl+N` anywhere except inside nano/vim/less. Each window has its own tabs and shells; history and settings are shared. See [Tabs and Path](Tabs-and-Path#windows).
+- **Added:** Open in Mullion Terminal can now open a **new tab** or a **new window**: two Finder Quick Actions on macOS (**New Mullion Terminal Tab Here** / **New Mullion Terminal Window Here**, replacing **Open in Mullion Terminal**), two Explorer entries on Windows, `--open-mode=window` on the command line, and a setting for plain Open With and Dock drops. See [Open with Mullion Terminal](Open-With).
+- **Changed:** **Open folder** now opens the chosen folder in a new tab instead of moving the current tab there.
+- **Added:** The shell prompt (zsh, bash and PowerShell) now shows the git branch right after the path — `git:(main → origin/main ↑1 ↓2)`, with the upstream and ahead/behind counts only when they apply, and the commit SHA when `HEAD` is detached. Click the branch name to filter and switch branches — it runs `git switch` in the real shell, so you see git's own output, never recorded as a learned command. Opt out with `MULLION_GIT_PROMPT=0`. The tab bar's own status strip now holds only a changed-files chip (`3 • +12 -4`), shown only while the working tree has changes. See [Tabs and Path](Tabs-and-Path#git-status).
+- **Fixed:** Typing a bare folder name after `cd` (no slash, like `Projec`) and pressing Tab no longer jumps to an unrelated previously-visited folder's full absolute path when the current folder already has a real, same-named subfolder — it completes to that subfolder's relative name instead, same as without any visited-folder history. With auto-complete off, Tab now only ever accepts a suggestion whose inline ghost text is actually showing, and always inserts exactly what that ghost displayed.
+
+## 0.1.7 — 2026-10-02
+
+- **Fixed:** Windows: double-clicking a folder in the directory tree failed with "Folder navigation requires the shell line editor" on Windows PowerShell 5.1, and accepting a suggestion or a quick command left the old input in place with a stray letter from the keyboard layout (e.g. `ع` on an Arabic layout). PSReadLine 2.0, which ships with Windows, lacks the editing function the app bound to `Ctrl+U`, and that one failure skipped every other binding.
+- **Fixed:** Windows: switching input language while a tab is open (e.g. Arabic ⇄ English) no longer breaks folder navigation ("The shell did not accept the folder change") or line replacement (which typed letters like `ءل` / `ثع`). The app now uses function-key chords for its own shell commands in PowerShell, which match under any keyboard layout, and `Ctrl+X` stays PSReadLine's Cut.
+- **Fixed:** Windows: after a folder change, the prompt's `❯` is no longer drawn as `?`. After the terminal is resized (for example, by opening the sidebar), a folder change no longer overwrites the last line of output or leaves the old prompt behind.
+- **Fixed:** Windows: PowerShell now reports each command's result, so a mistyped command ("is not recognized") or one that never succeeded is no longer learned into history, matching macOS and Linux.
+- **Fixed:** Windows: with PowerShell 7, suggestions while typing never appeared, because PSReadLine's own gray prediction sat after the cursor. Those predictions are now turned off in the app's tabs.
+- **Fixed:** Windows: the directory tree and path suggestions no longer list items File Explorer hides (`NTUSER.DAT`, `ntuser.ini`, and junctions like `Application Data` or `Cookies` that deny access); **Show hidden files** still includes them.
+- **Fixed:** Windows: the window can be dragged from the whole empty title bar instead of only the app name.
+- **Fixed:** Windows: `npm install` no longer requires Python and the Visual Studio C++ tools (node-pty's prebuilt Windows binaries are used as they are), and no longer fails when the project path contains a space and `node` is a `.cmd` wrapper from a Node version manager. `npm run dist:win` doesn't rebuild native modules either. See [Building from Source](Building-from-Source).
+- **Fixed:** Settings lists Windows shortcuts without macOS `⌘` symbols.
+
 ## 0.1.6 — 2026-10-02
 
 - **Changed:** A command that fails on its own terms the first time it's run (a typo like `git psuh` or `brew upgrde`, exiting non-zero) is no longer learned as a brand-new history entry — only a command that has succeeded at least once can have a later failed run bump its use count. "Command not found" and "not executable" are still never learned, and stopping a long-running command on purpose (`Ctrl+C`) still counts as learned, same as a normal exit. See [Command History](Command-History#whats-remembered).

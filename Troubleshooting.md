@@ -65,4 +65,4 @@ In `preferences.json`, under Electron's `userData` directory for the app on your
 
 ---
 
-← Previous: [Settings](Settings) · Next: [Changelog](Changelog) →
+← Previous: [Appearance](Appearance) · Next: [Changelog](Changelog) →
